@@ -44,6 +44,11 @@ class CategoryController extends Controller
         return redirect('/admin/categories')->with('status', 'Category Created.!');
     }
 
+    public function show(Category $category)
+    {
+        return view('admin.category.show', compact('category'));
+    }
+
     public function edit(Category $category)
     {
         return view('admin.category.edit', compact('category'));
@@ -54,11 +59,6 @@ class CategoryController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-
-            if (File::exists($category->image)) {
-                File::delete($category->image);
-            }
-
             $file = $request->file('image');
             $imgExt = $file->getClientOriginalExtension();
 
@@ -66,6 +66,13 @@ class CategoryController extends Controller
             $path = public_path('uploads/category');
             File::ensureDirectoryExists($path);
             $file->move($path, $filename);
+
+            if ($category->image) {
+                $oldImage = public_path('uploads/category/' . $category->image);
+                if (File::exists($oldImage)) {
+                    File::delete($oldImage);
+                }
+            }
 
             $data['image'] = $filename;
         }
@@ -84,4 +91,16 @@ class CategoryController extends Controller
 
     //     return $filename;
     // }
+
+    public function destroy($id)
+    {
+        $category = Category::findOrFail($id);
+
+        if (File::exists($category->image)) {
+            File::delete($category->image);
+        }
+        $category->delete();
+
+        return redirect('/admin/categories')->with('status', 'Category Deleted.!');
+    }
 }

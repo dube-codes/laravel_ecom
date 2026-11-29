@@ -37,7 +37,8 @@
                             <td>
                                 <a href="{{ route('categories.show', $item->id) }}" class="btn btn-info btn-small">Show</a>
                                 <a href="{{ route('categories.edit', $item->id) }}" class="btn btn-info btn-warning">Edit</a>
-                                {{-- <a href="{{ route('categories.show') }}" class="btn btn-danger btn-small">Delete</a> --}}
+                                <a href="{{ route('categories.delete', ['id' => $item->id]) }}" onclick="return confirm('Are you sure.?')"
+                                    class="btn btn-danger btn-small">Delete</a>
                             </td>
                         </tr>
                     @endforeach

@@ -35,6 +35,19 @@
                 </nav>
             </div>
 
+            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseProducts"
+                aria-expanded="false" aria-controls="collapseProducts">
+                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                Products
+                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+            </a>
+            <div class="collapse" id="collapseProducts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                <nav class="sb-sidenav-menu-nested nav">
+                    <a class="nav-link" href="{{ url('/admin/products/create') }}">Create Products</a>
+                    <a class="nav-link" href="{{ url('/admin/products') }}">View products</a>
+                </nav>
+            </div>
+
             <div class="sb-sidenav-menu-heading">Addons</div>
             <a class="nav-link" href="charts.html">
                 <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>

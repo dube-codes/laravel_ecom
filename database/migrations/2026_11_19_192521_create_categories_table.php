@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->mediumText('description')->nullable();
             $table->string('status');
-            $table->boolean('popular');
+            $table->boolean('popular')->default(false);
             $table->string('image')->nullable();
             $table->string('meta_title')->nullable();
             $table->mediumText('meta_description')->nullable();

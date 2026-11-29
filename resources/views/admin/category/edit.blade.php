@@ -78,7 +78,7 @@
                             rows="3">{!! $category->meta_keyword !!}</textarea>
                     </div>
                     <div class="col-md-12 text-end mt-2">
-                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="submit" class="btn btn-warning">Update</button>
                     </div>
                 </div>
             </form>
