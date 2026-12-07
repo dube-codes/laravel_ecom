@@ -1,34 +1,30 @@
-<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
-    <!-- Navbar Brand-->
-    <a class="navbar-brand ps-3" href="index.html">E-Commerce</a>
-    <!-- Sidebar Toggle-->
-    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
-            class="fas fa-bars"></i></button>
-    <!-- Navbar Search-->
-    <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
-        <div class="input-group">
-            <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..."
-                aria-describedby="btnNavbarSearch" />
-            <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
-        </div>
-    </form>
-    <!-- Navbar-->
-    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+<nav class="sb-topnav navbar navbar-expand navbar-dark">
+    <a class="navbar-brand ps-3" href="{{ route('admin.dashboard') }}">
+        <i class="fas fa-store me-2" aria-hidden="true"></i>E-Commerce
+    </a>
+
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-2 me-lg-0" id="sidebarToggle"
+        type="button" aria-label="Toggle sidebar">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <ul class="navbar-nav ms-auto me-3 me-lg-4">
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false"><i class="fas fa-user fa-fw"></i> {{ Auth::user()->name ?? 'Unknown-User' }}
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                <li><a class="dropdown-item" href="#!">Settings</a></li>
-                <li><a class="dropdown-item" href="#!">Activity Log</a></li>
+            <button class="nav-link dropdown-toggle border-0 bg-transparent" id="adminAccountMenu"
+                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-user-circle me-1" aria-hidden="true"></i>
+                {{ Auth::user()->name }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminAccountMenu">
                 <li>
-                    <hr class="dropdown-divider" />
+                    <span class="dropdown-item-text small text-muted">Administrator</span>
                 </li>
+                <li><hr class="dropdown-divider"></li>
                 <li>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="dropdown-item">
-                            {{ __('Log Out') }}
+                        <button class="dropdown-item" type="submit">
+                            <i class="fas fa-sign-out-alt me-2" aria-hidden="true"></i>{{ __('Log Out') }}
                         </button>
                     </form>
                 </li>

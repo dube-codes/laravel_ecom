@@ -1,73 +1,67 @@
-<nav class="navbar lg:navbar-expand bg-white">
-    <div class="container">
-        <a class="navbar-brand" href="#">E-Commerce</a>
-        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
-            aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon" aria-hidden="true"></span>
-        </button>
-        <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
-            <div class="drawer-header">
-                <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-            </div>
-            <div class="drawer-body mb-2 md:mb-0">
-                <ul class="nav navbar-nav ms-auto">
+<header class="store-header sticky-top">
+    <div class="store-topbar">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-1">
+            <span>Find your next favorite thing.</span>
+            <span>A growing collection of everyday products.</span>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg store-main-navbar" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand store-brand" href="{{ url('/') }}">
+                <span class="store-brand__mark" aria-hidden="true">E</span>
+                <span>E-Commerce</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#storeNavigation" aria-controls="storeNavigation"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="storeNavigation">
+                <ul class="navbar-nav mx-auto my-3 my-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link" href="{{ url('/') }}"
+                            @if (request()->path() === '/') aria-current="page" @endif>Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Link</a>
+                        <a class="nav-link" href="{{ url('/#categories') }}">Categories</a>
                     </li>
                     <li class="nav-item">
-                        <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
-                            Menu
-                        </button>
-                        <div class="menu">
-                            <a class="menu-item" href="#">Action</a>
-                            <a class="menu-item" href="#">Another action</a>
-                            <hr class="menu-divider">
-                            <a class="menu-item" href="#">Something else here</a>
-                        </div>
+                        <a class="nav-link" href="{{ url('/#products') }}">Products</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                        <a class="nav-link" href="{{ url('/#about') }}">About</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url('/#help') }}">Help</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+                    <button class="btn btn-outline-success store-cart-button" type="button"
+                        aria-label="Shopping cart, 0 items">
+                        <i class="fa fa-shopping-bag me-1" aria-hidden="true"></i>
+                        Cart <span class="badge rounded-pill text-bg-success ms-1">0</span>
+                    </button>
 
                     @auth
-
-                        <li class="nav-item">
-                            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
-                                {{ Auth::user()->name }}
+                        <span class="store-user-name">{{ Auth::user()->name }}</span>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="btn btn-outline-secondary w-100" type="submit">
+                                {{ __('Log Out') }}
                             </button>
-                            <div class="menu">
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-
-                                    <a href="{{ route('logout') }}" class="menu-item"
-                                        onclick="event.preventDefault(); this.closest('form').submit();">
-                                        {{ __('Log Out') }}
-                                    </a>
-                                </form>
-                            </div>
-                        </li>
-
-                        {{-- <li class="nav-item">
-
-                            <a href="{{ url('/dashboard') }}" class="nav-link">Dashboard</a>
-                        </li> --}}
+                        </form>
                     @else
-                        <li class="nav-item">
-                            <a href="{{ route('login') }}" class="nav-link">Log in</a>
-                        </li>
-
+                        <a class="btn btn-outline-secondary" href="{{ route('login') }}">Log in</a>
                         @if (Route::has('register'))
-                            <li class="nav-item">
-                                <a href="{{ route('register') }}" class="nav-link">Register</a>
-                            </li>
+                            <a class="btn btn-success" href="{{ route('register') }}">Create account</a>
                         @endif
                     @endauth
-                </ul>
+                </div>
             </div>
-        </dialog>
-    </div>
-</nav>
+        </div>
+    </nav>
+</header>

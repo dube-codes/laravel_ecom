@@ -47,3 +47,6 @@ Thumbs.db
 composer.phar
 .php-cs-fixer.cache
 .phpunit.result.cache
+
+# text files
+*.txt

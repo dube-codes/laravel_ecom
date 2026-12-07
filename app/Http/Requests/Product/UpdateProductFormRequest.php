@@ -54,7 +54,7 @@ class UpdateProductFormRequest extends FormRequest
         $isActive = $this->input('is_active');
 
         if ($isTrending === null || $isTrending === '') {
-            $isTrending = $product?->is_trending ?? 1;
+            $isTrending = $product?->is_trending ?? 0;
         }
 
 
@@ -63,7 +63,7 @@ class UpdateProductFormRequest extends FormRequest
         }
 
         $this->merge([
-            // 'uuid' => $category?->uuid ?? (string) Str::uuid(),
+            'uuid' => $product?->uuid ?? $this->input('uuid'),
             'slug' => is_string($name) ? Str::slug($name) : null,
             'is_trending' => $isTrending,
             'is_active' => $isActive,

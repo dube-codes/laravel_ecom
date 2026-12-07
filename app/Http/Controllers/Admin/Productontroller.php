@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Product\CreateProductFormRequest;
 use App\Http\Requests\Product\UpdateProductFormRequest;
+use App\Models\Brand;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -19,7 +21,9 @@ class Productontroller extends Controller
 
     public function create()
     {
-        return view('admin.products.create');
+        $categories = Category::get();
+        $brands = Brand::get();
+        return view('admin.products.create', compact('categories', 'brands'));
     }
 
     public function store(CreateProductFormRequest $request)
@@ -44,14 +48,16 @@ class Productontroller extends Controller
         return redirect('/admin/products')->with('status', 'Product Created.!');
     }
 
-    public function show(Product $product)
-    {
-        return view('admin.products.show', compact('product'));
-    }
+    // public function show(Product $product)
+    // {
+    //     return view('admin.products.show', compact('product'));
+    // }
 
     public function edit(Product $product)
     {
-        return view('admin.products.edit', compact('product'));
+        $categories = Category::get();
+        $brands = Brand::get();
+        return view('admin.products.edit', compact('product', 'categories', 'brands'));
     }
 
     public function update(UpdateProductFormRequest $request, Product $product)

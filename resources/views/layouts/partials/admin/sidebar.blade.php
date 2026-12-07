@@ -1,66 +1,73 @@
-<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion" aria-label="Admin navigation">
     <div class="sb-sidenav-menu">
         <div class="nav">
-            <div class="sb-sidenav-menu-heading">Core</div>
-            <a class="nav-link" href="index.html">
-                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+            <div class="sb-sidenav-menu-heading">Workspace</div>
+            <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+                href="{{ route('admin.dashboard') }}">
+                <div class="sb-nav-link-icon"><i class="fas fa-gauge-high" aria-hidden="true"></i></div>
                 Dashboard
             </a>
 
-            <div class="sb-sidenav-menu-heading">Interface</div>
+            <div class="sb-sidenav-menu-heading">Catalog</div>
 
-            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCategory"
-                aria-expanded="false" aria-controls="collapseCategory">
-                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
-                Category
-                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+            <a class="nav-link {{ request()->routeIs('categories.*') ? '' : 'collapsed' }}"
+                href="#categoryMenu" data-bs-toggle="collapse" data-bs-target="#categoryMenu"
+                aria-expanded="{{ request()->routeIs('categories.*') ? 'true' : 'false' }}"
+                aria-controls="categoryMenu">
+                <div class="sb-nav-link-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+                Categories
+                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down" aria-hidden="true"></i></div>
             </a>
-            <div class="collapse" id="collapseCategory" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
-                <nav class="sb-sidenav-menu-nested nav">
-                    <a class="nav-link" href="{{ url('/admin/categories/create') }}">Create Category</a>
-                    <a class="nav-link" href="{{ url('/admin/categories') }}">View Category</a>
+            <div class="collapse {{ request()->routeIs('categories.*') ? 'show' : '' }}"
+                id="categoryMenu" data-bs-parent="#sidenavAccordion">
+                <nav class="sb-sidenav-menu-nested nav" aria-label="Category pages">
+                    <a class="nav-link {{ request()->routeIs('categories.index') ? 'active' : '' }}"
+                        href="{{ route('categories.index') }}">All categories</a>
+                    <a class="nav-link {{ request()->routeIs('categories.create') ? 'active' : '' }}"
+                        href="{{ route('categories.create') }}">Add category</a>
                 </nav>
             </div>
 
-            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseBrands"
-                aria-expanded="false" aria-controls="collapseBrands">
-                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+            <a class="nav-link {{ request()->routeIs('brands.*') ? '' : 'collapsed' }}"
+                href="#brandMenu" data-bs-toggle="collapse" data-bs-target="#brandMenu"
+                aria-expanded="{{ request()->routeIs('brands.*') ? 'true' : 'false' }}"
+                aria-controls="brandMenu">
+                <div class="sb-nav-link-icon"><i class="fas fa-copyright" aria-hidden="true"></i></div>
                 Brands
-                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down" aria-hidden="true"></i></div>
             </a>
-            <div class="collapse" id="collapseBrands" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
-                <nav class="sb-sidenav-menu-nested nav">
-                    <a class="nav-link" href="{{ url('/admin/brands/create') }}">Create Brands</a>
-                    <a class="nav-link" href="{{ url('/admin/brands') }}">View Brands</a>
+            <div class="collapse {{ request()->routeIs('brands.*') ? 'show' : '' }}"
+                id="brandMenu" data-bs-parent="#sidenavAccordion">
+                <nav class="sb-sidenav-menu-nested nav" aria-label="Brand pages">
+                    <a class="nav-link {{ request()->routeIs('brands.index') ? 'active' : '' }}"
+                        href="{{ route('brands.index') }}">All brands</a>
+                    <a class="nav-link {{ request()->routeIs('brands.create') ? 'active' : '' }}"
+                        href="{{ route('brands.create') }}">Add brand</a>
                 </nav>
             </div>
 
-            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseProducts"
-                aria-expanded="false" aria-controls="collapseProducts">
-                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+            <a class="nav-link {{ request()->routeIs('products.*') ? '' : 'collapsed' }}"
+                href="#productMenu" data-bs-toggle="collapse" data-bs-target="#productMenu"
+                aria-expanded="{{ request()->routeIs('products.*') ? 'true' : 'false' }}"
+                aria-controls="productMenu">
+                <div class="sb-nav-link-icon"><i class="fas fa-box-open" aria-hidden="true"></i></div>
                 Products
-                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down" aria-hidden="true"></i></div>
             </a>
-            <div class="collapse" id="collapseProducts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
-                <nav class="sb-sidenav-menu-nested nav">
-                    <a class="nav-link" href="{{ url('/admin/products/create') }}">Create Products</a>
-                    <a class="nav-link" href="{{ url('/admin/products') }}">View products</a>
+            <div class="collapse {{ request()->routeIs('products.*') ? 'show' : '' }}"
+                id="productMenu" data-bs-parent="#sidenavAccordion">
+                <nav class="sb-sidenav-menu-nested nav" aria-label="Product pages">
+                    <a class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}"
+                        href="{{ route('products.index') }}">All products</a>
+                    <a class="nav-link {{ request()->routeIs('products.create') ? 'active' : '' }}"
+                        href="{{ route('products.create') }}">Add product</a>
                 </nav>
             </div>
-
-            <div class="sb-sidenav-menu-heading">Addons</div>
-            <a class="nav-link" href="charts.html">
-                <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
-                Charts
-            </a>
-            <a class="nav-link" href="tables.html">
-                <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
-                Tables
-            </a>
         </div>
     </div>
+
     <div class="sb-sidenav-footer">
-        <div class="small">Logged in as:</div>
-        Start Bootstrap
+        <div class="small text-white-50">Signed in as</div>
+        <strong>{{ Auth::user()->name }}</strong>
     </div>
 </nav>

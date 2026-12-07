@@ -55,7 +55,7 @@ class CreateProductFormRequest extends FormRequest
         $isActive = $this->input('is_active');
 
         if ($isTrending === null || $isTrending === '') {
-            $isTrending = $product?->is_trending ?? 1;
+            $isTrending = $product?->is_trending ?? 0;
         }
 
 
