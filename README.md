@@ -4,6 +4,8 @@
 
 I built this as a personal learning project with a Laravel storefront and an admin area for managing the catalog. The site uses server-rendered Blade pages.
 
+Repository: [dube-codes/laravel_ecom](https://github.com/dube-codes/laravel_ecom)
+
 ## Features
 
 - A storefront homepage with category and active-product sections.
@@ -31,7 +33,7 @@ The cart control is presentational; cart and checkout behavior are not implement
 ## Tech stack
 
 - PHP `^8.2` and Laravel `^12.0` (from `composer.json`).
-- SQLite is the database configured by `.env.example`. Laravel database configuration also includes other drivers.
+- MySQL on XAMPP for my local database; `.env.example` currently defaults to SQLite.
 - Composer for PHP dependencies.
 - Node.js/npm and Vite for frontend assets.
 - Blade, Bootstrap, Font Awesome, and project CSS/JavaScript.
@@ -59,37 +61,39 @@ tests/                      Automated tests
 
 ## Database setup and migrations
 
-The sample environment uses SQLite. Create the SQLite file if it is missing, then run the migrations:
+My local setup uses MySQL from XAMPP. Start MySQL in the XAMPP Control Panel and create a database in phpMyAdmin. For example:
+
+```sql
+CREATE DATABASE laravel_ecom CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Set the connection values in `.env` to match that database and your local MySQL credentials, then run the migrations:
 
 ```powershell
-if (-not (Test-Path database\database.sqlite)) {
-    New-Item -ItemType File -Path database\database.sqlite
-}
 php artisan migrate
 ```
 
-The database schema is defined in `database/migrations`. A `users` table supports authentication and roles; catalog tables cover products, categories, brands, and product images. The project also has migrations for Laravel sessions and other framework tables.
+The committed `.env.example` still sets `DB_CONNECTION=sqlite`; change the local `.env` to `mysql` to use XAMPP. The database schema is defined in `database/migrations`. A `users` table supports authentication and roles; catalog tables cover products, categories, brands, and product images. The project also has migrations for Laravel sessions and other framework tables.
 
 `php artisan db:seed` runs the configured `DatabaseSeeder`. The user factory contains a fixed development/test password; do not use factory-created accounts in production.
 
 ## Installation and setup
 
-These are Windows PowerShell instructions. Replace the repository URL and folder name with the values for your clone.
+These are Windows PowerShell instructions for cloning this repository.
 
 ```powershell
-git clone <repository-url> <project-folder>
-cd <project-folder>
+git clone https://github.com/dube-codes/laravel_ecom.git
+cd laravel_ecom
 composer install
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) {
+    Copy-Item .env.example .env
+}
 php artisan key:generate
 ```
 
-For the default SQLite setup, create the database file if needed, then migrate:
+Start MySQL in the XAMPP Control Panel, create a database (for example, `laravel_ecom`) in phpMyAdmin, and configure the local `.env` with the MySQL settings shown below. Then run the migrations:
 
 ```powershell
-if (-not (Test-Path database\database.sqlite)) {
-    New-Item -ItemType File -Path database\database.sqlite
-}
 php artisan migrate
 ```
 
@@ -112,12 +116,12 @@ APP_KEY=<generated-application-key>
 APP_DEBUG=<true-or-false>
 APP_URL=<application-url>
 
-DB_CONNECTION=<sqlite-or-supported-driver>
-DB_DATABASE=<sqlite-file-path-or-database-name>
-DB_HOST=<database-host-if-needed>
-DB_PORT=<database-port-if-needed>
-DB_USERNAME=<database-username-if-needed>
-DB_PASSWORD=<database-password-if-needed>
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel_ecom
+DB_USERNAME=<xampp-mysql-username>
+DB_PASSWORD=<xampp-mysql-password>
 
 SESSION_DRIVER=<session-driver>
 SESSION_LIFETIME=<minutes>
@@ -136,11 +140,11 @@ MAIL_FROM_NAME=<sender-name>
 VITE_APP_NAME=<application-name>
 ```
 
-The sample environment uses SQLite, database-backed sessions/cache/queue, and the `log` mailer. With the log mailer, outgoing mail is written to the application log rather than delivered by an external mail service.
+The committed `.env.example` uses SQLite and database-backed sessions/cache/queue. My local database uses XAMPP MySQL; the database name above is an example and can be changed to match the database you create. The sample environment uses the `log` mailer, so outgoing mail is written to the application log rather than delivered by an external mail service.
 
 ## How to run
 
-Start the Laravel development server:
+Make sure MySQL is running in XAMPP, then start the Laravel development server:
 
 ```powershell
 php artisan serve
