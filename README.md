@@ -176,64 +176,64 @@ There is no dedicated `routes/api.php` or JSON API contract. The routes below ar
 
 ### Public and account routes
 
-| Method | Path | Description | Auth / typical response |
-|---|---|---|---|
-| GET | `/` | Storefront homepage; admins are redirected to the admin dashboard. | Public; 200 or 302 |
-| GET | `/dashboard` | Authenticated, verified user's dashboard. | Auth + verified; 200 |
-| GET | `/register` | Registration form. | Guest; 200 |
-| POST | `/register` | Create and sign in a user. | Guest; 302 |
-| GET | `/login` | Login form. | Guest; 200 |
-| POST | `/login` | Authenticate; admins go to `/admin/dashboard`, other users go to `/`. | Guest; 302 |
-| POST | `/logout` | End the authenticated session. | Auth; 302 |
-| GET | `/forgot-password` | Password-reset request form. | Guest; 200 |
-| POST | `/forgot-password` | Send a password-reset link. | Guest; 302 |
-| GET | `/reset-password/{token}` | Password-reset form. | Guest; 200 |
-| POST | `/reset-password` | Reset a password using the submitted token. | Guest; 302 |
-| GET | `/verify-email` | Email-verification notice. | Auth; 200 |
-| GET | `/verify-email/{id}/{hash}` | Verify an email address; signed and rate-limited. | Auth; redirects |
-| POST | `/email/verification-notification` | Send another verification notification; rate-limited. | Auth; 302 |
-| GET | `/confirm-password` | Password-confirmation form. | Auth; 200 |
-| POST | `/confirm-password` | Confirm the current password. | Auth; 302 |
-| PUT | `/password` | Update the authenticated user's password. | Auth; 302 |
-| GET | `/profile` | Edit the authenticated user's profile. | Auth; 200 |
-| PATCH | `/profile` | Update the authenticated user's profile. | Auth; 302 |
-| DELETE | `/profile` | Delete the authenticated user's account. | Auth; 302 |
+| Method | Path                               | Description                                                           | Auth / typical response |
+| ------ | ---------------------------------- | --------------------------------------------------------------------- | ----------------------- |
+| GET    | `/`                                | Storefront homepage; admins are redirected to the admin dashboard.    | Public; 200 or 302      |
+| GET    | `/dashboard`                       | Authenticated, verified user's dashboard.                             | Auth + verified; 200    |
+| GET    | `/register`                        | Registration form.                                                    | Guest; 200              |
+| POST   | `/register`                        | Create and sign in a user.                                            | Guest; 302              |
+| GET    | `/login`                           | Login form.                                                           | Guest; 200              |
+| POST   | `/login`                           | Authenticate; admins go to `/admin/dashboard`, other users go to `/`. | Guest; 302              |
+| POST   | `/logout`                          | End the authenticated session.                                        | Auth; 302               |
+| GET    | `/forgot-password`                 | Password-reset request form.                                          | Guest; 200              |
+| POST   | `/forgot-password`                 | Send a password-reset link.                                           | Guest; 302              |
+| GET    | `/reset-password/{token}`          | Password-reset form.                                                  | Guest; 200              |
+| POST   | `/reset-password`                  | Reset a password using the submitted token.                           | Guest; 302              |
+| GET    | `/verify-email`                    | Email-verification notice.                                            | Auth; 200               |
+| GET    | `/verify-email/{id}/{hash}`        | Verify an email address; signed and rate-limited.                     | Auth; redirects         |
+| POST   | `/email/verification-notification` | Send another verification notification; rate-limited.                 | Auth; 302               |
+| GET    | `/confirm-password`                | Password-confirmation form.                                           | Auth; 200               |
+| POST   | `/confirm-password`                | Confirm the current password.                                         | Auth; 302               |
+| PUT    | `/password`                        | Update the authenticated user's password.                             | Auth; 302               |
+| GET    | `/profile`                         | Edit the authenticated user's profile.                                | Auth; 200               |
+| PATCH  | `/profile`                         | Update the authenticated user's profile.                              | Auth; 302               |
+| DELETE | `/profile`                         | Delete the authenticated user's account.                              | Auth; 302               |
 
 ### Admin routes
 
 Every `/admin` route requires authentication and the `isAdmin` middleware. The middleware rejects authenticated users whose role is not `admin`.
 
-| Method | Path | Description | Typical response |
-|---|---|---|---|
-| GET | `/admin/dashboard` | Admin dashboard. | 200 |
-| GET | `/admin/brands` | List brands. | 200 |
-| POST | `/admin/brands` | Create a brand. | 302 |
-| GET | `/admin/brands/create` | Brand creation form. | 200 |
-| GET | `/admin/brands/{brand}` | Show a brand. | 200 |
-| GET | `/admin/brands/{brand}/edit` | Edit a brand. | 200 |
-| PUT or PATCH | `/admin/brands/{brand}` | Update a brand. | 302 |
-| DELETE | `/admin/brands/{brand}` | Delete a brand. | 302 |
-| GET | `/admin/brands/{id}/delete` | Custom brand deletion action. | 302 |
-| GET | `/admin/categories` | List categories. | 200 |
-| POST | `/admin/categories` | Create a category. | 302 |
-| GET | `/admin/categories/create` | Category creation form. | 200 |
-| GET | `/admin/categories/{category}` | Show a category. | 200 |
-| GET | `/admin/categories/{category}/edit` | Edit a category. | 200 |
-| PUT or PATCH | `/admin/categories/{category}` | Update a category. | 302 |
-| DELETE | `/admin/categories/{category}` | Delete a category. | 302 |
-| GET | `/admin/categories/{id}/delete` | Custom category deletion action. | 302 |
-| GET | `/admin/products` | List products. | 200 |
-| POST | `/admin/products` | Create a product. | 302 when successful; see limitations below. |
-| GET | `/admin/products/create` | Product creation form. | 200 |
-| GET | `/admin/products/{product}` | Show a product. The route exists, but its controller action is unfinished. | Not implemented |
-| GET | `/admin/products/{product}/edit` | Edit a product. | 200 |
-| PUT or PATCH | `/admin/products/{product}` | Update a product. | 302 |
-| DELETE | `/admin/products/{product}` | Delete a product. | 302 |
-| GET | `/admin/products/{id}/delete` | Custom product deletion action. | 302 |
-| GET | `/admin/products/{id}/images` | List a product's images. | 200 |
-| GET | `/admin/products/{id}/images/create` | Product image upload form. | 200 |
-| POST | `/admin/products/{id}/images` | Upload product images. | 302 |
-| GET | `/admin/products/{id}/images/{image_id}/delete` | Custom product image deletion action. | 302 |
+| Method       | Path                                            | Description                                                                | Typical response                            |
+| ------------ | ----------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------- |
+| GET          | `/admin/dashboard`                              | Admin dashboard.                                                           | 200                                         |
+| GET          | `/admin/brands`                                 | List brands.                                                               | 200                                         |
+| POST         | `/admin/brands`                                 | Create a brand.                                                            | 302                                         |
+| GET          | `/admin/brands/create`                          | Brand creation form.                                                       | 200                                         |
+| GET          | `/admin/brands/{brand}`                         | Show a brand.                                                              | 200                                         |
+| GET          | `/admin/brands/{brand}/edit`                    | Edit a brand.                                                              | 200                                         |
+| PUT or PATCH | `/admin/brands/{brand}`                         | Update a brand.                                                            | 302                                         |
+| DELETE       | `/admin/brands/{brand}`                         | Delete a brand.                                                            | 302                                         |
+| GET          | `/admin/brands/{id}/delete`                     | Custom brand deletion action.                                              | 302                                         |
+| GET          | `/admin/categories`                             | List categories.                                                           | 200                                         |
+| POST         | `/admin/categories`                             | Create a category.                                                         | 302                                         |
+| GET          | `/admin/categories/create`                      | Category creation form.                                                    | 200                                         |
+| GET          | `/admin/categories/{category}`                  | Show a category.                                                           | 200                                         |
+| GET          | `/admin/categories/{category}/edit`             | Edit a category.                                                           | 200                                         |
+| PUT or PATCH | `/admin/categories/{category}`                  | Update a category.                                                         | 302                                         |
+| DELETE       | `/admin/categories/{category}`                  | Delete a category.                                                         | 302                                         |
+| GET          | `/admin/categories/{id}/delete`                 | Custom category deletion action.                                           | 302                                         |
+| GET          | `/admin/products`                               | List products.                                                             | 200                                         |
+| POST         | `/admin/products`                               | Create a product.                                                          | 302 when successful; see limitations below. |
+| GET          | `/admin/products/create`                        | Product creation form.                                                     | 200                                         |
+| GET          | `/admin/products/{product}`                     | Show a product. The route exists, but its controller action is unfinished. | Not implemented                             |
+| GET          | `/admin/products/{product}/edit`                | Edit a product.                                                            | 200                                         |
+| PUT or PATCH | `/admin/products/{product}`                     | Update a product.                                                          | 302                                         |
+| DELETE       | `/admin/products/{product}`                     | Delete a product.                                                          | 302                                         |
+| GET          | `/admin/products/{id}/delete`                   | Custom product deletion action.                                            | 302                                         |
+| GET          | `/admin/products/{id}/images`                   | List a product's images.                                                   | 200                                         |
+| GET          | `/admin/products/{id}/images/create`            | Product image upload form.                                                 | 200                                         |
+| POST         | `/admin/products/{id}/images`                   | Upload product images.                                                     | 302                                         |
+| GET          | `/admin/products/{id}/images/{image_id}/delete` | Custom product image deletion action.                                      | 302                                         |
 
 The custom `GET .../delete` routes perform deletion. The admin resource `DELETE` routes are also registered.
 
